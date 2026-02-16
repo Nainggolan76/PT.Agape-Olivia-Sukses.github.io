@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT. AGAPE OLIVIA SUKSES - Spesialis Heater Industri</title>
+  <meta name="description" content="Spesialis Heater Element & Sistem Pemanas Industri terbaik dan terpercaya.">
+  
+  <!-- Font Google 'Inter' -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* --- CSS VARIABLES & RESET --- */
+    :root {
+      /* Brand Colors */
+      --primary-color: #2563eb;     
+      --primary-dark: #1e40af;      
+      --secondary-color: #1f2937;   
+      --accent-color: #f59e0b;      
+      --red-logo: #dc2626;          
+      --black-logo: #180082;        
+      
+      /* Netral & Background */
+      --bg-light: #f8fafc;
+      --bg-white: #ffffff;
+      --text-dark: #111827;
+      --text-gray: #4b5563;
+      --border-color: #e5e7eb;
+      
+      /* Efek */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; padding: 0; margin: 0; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, p { margin-top: 0; }
+
+    /* --- ANIMATION UTILITIES --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- HEADER & NAVIGATION --- */
+    header {
+      background-color: var(--bg-white);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .header-top {
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Styling Logo Container */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px; /* Jarak antara logo gambar dan teks */
+      cursor: pointer;
+    }
+
+    .brand-img {
+      max-height: 60px; /* Membatasi tinggi logo agar tidak merusak layout */
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-logo-text {
+      font-size: 1.5rem; /* Ukuran font disesuaikan agar proporsional */
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-tagline {
+      font-size: 0.8rem;
+      color: var(--primary-color);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .txt-black { color: var(--black-logo); }
+    .txt-blue { color: var(--primary-color); }
+    .txt-red { color: var(--red-logo); }
+
+    /* Navigasi */
+    nav {
+      background-color: var(--bg-white);
+      width: 100%;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 40px;
+      padding: 12px 0;
+    }
+
+    .nav-link {
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--primary-color);
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Tombol Hamburger (Mobile) */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      z-index: 1002;
+    }
+
+    .bar {
+      width: 25px;
+      height: 3px;
+      background-color: var(--text-dark);
+      transition: 0.3s;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      position: relative;
+      /* Menggunakan background industri abstrak agar lebih estetis */
+      background: linear-gradient(rgba(31, 41, 55, 0.85), rgba(31, 41, 55, 0.9)), 
+                  url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+      /* Animasi latar belakang halus */
+      animation: zoomBg 20s infinite alternate; 
+      color: var(--bg-white);
+      text-align: center;
+      padding: 100px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+    }
+
+    @keyframes zoomBg {
+      0% { background-size: 100%; }
+      100% { background-size: 110%; }
+    }
+
+    .hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+      opacity: 0;
+      animation: fadeUp 1s ease-out forwards 0.5s;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0;
+      animation: fadeUp 1s ease-out forwards 0.8s;
+    }
+
+    .hero-btn-wrapper {
+      opacity: 0;
+      animation: fadeUp 1s ease-out forwards 1.1s;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- BUTTONS --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 36px;
+      background-color: var(--primary-color);
+      color: var(--bg-white);
+      border-radius: 50px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+
+    .btn:hover { 
+      background-color: var(--primary-dark); 
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-color);
+      box-shadow: var(--shadow-md);
+      color: white;
+      margin-right: 15px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #000;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Buy / WhatsApp Button */
+    .buy-btn {
+      background: linear-gradient(to right, #80ff00, #00a634);
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      padding: 14px 36px;
+      border-radius: 50px; 
+      border: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0, 166, 52, 0.4);
+      gap: 10px;
+    }
+
+    .buy-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-3px);
+      background: linear-gradient(to right, #00a634, #00faa7);
+      box-shadow: 0 6px 20px rgba(0, 166, 52, 0.6);
+    }
+
+    /* --- SECTIONS LAYOUT --- */
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header h2 {
+      font-size: 2.25rem;
+      color: var(--secondary-color);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-header p {
+      color: var(--text-gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .separator-line {
+      width: 60px;
+      height: 4px;
+      background-color: var(--accent-color);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* --- ABOUT SECTION (List Produk) --- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: stretch; /* Agar tinggi card sama */
+    }
+
+    .catalog-card {
+      background: var(--bg-white);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary-color);
+      height: 100%;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .catalog-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .catalog-card h3 {
+      color: var(--primary-color);
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--bg-light);
+      padding-bottom: 15px;
+    }
+
+    .catalog-list {
+      flex-grow: 1;
+    }
+
+    .catalog-list li {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border-color);
+      color: var(--text-gray);
+      display: flex;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    .catalog-list li:last-child { border-bottom: none; }
+
+    .catalog-list li:hover {
+      color: var(--primary-color);
+      padding-left: 8px;
+      font-weight: 500;
+    }
+
+    .catalog-list li::before {
+      content: "\f054"; /* FontAwesome chevron right */
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      color: var(--accent-color);
+      display: inline-block;
+      width: 20px;
+      font-size: 0.8em;
+      margin-right: 5px;
+    }
+
+    /* --- SERVICES / CARDS --- */
+    .bg-gray {
+      background-color: var(--bg-light);
+      width: 100%;
+      max-width: 100%;
+    }
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-img-wrapper {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      background-color: #eee;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .product-card:hover img {
+      transform: scale(1.15);
+    }
+
+    .card-content {
+      padding: 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-content h3 {
+      font-size: 1.25rem;
+      color: var(--secondary-color);
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      color: var(--text-gray);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* --- CONTACT SECTION --- */
+    .contact-wrapper {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .contact-info-col {
+      flex: 1;
+      min-width: 320px;
+      padding: 50px;
+    }
+
+    .contact-map-col {
+      flex: 1;
+      min-width: 300px;
+      background: #eee;
+      min-height: 400px;
+      position: relative;
+    }
+    
+    .map-container {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 30px;
+    }
+
+    .icon-box {
+      background: #eff6ff;
+      color: var(--primary-color);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      margin-right: 20px;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    
+    .contact-item:hover .icon-box {
+      background-color: var(--primary-color);
+      color: var(--bg-white);
+    }
+
+    .contact-details h4 {
+      color: var(--secondary-color);
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .contact-details p {
+      color: var(--text-gray);
+      margin: 0;
+    }
+    
+    .contact-details a {
+      color: var(--text-gray);
+    }
+    
+    .contact-details a:hover {
+      color: var(--primary-color);
+      text-decoration: underline;
+    }
+
+    .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: var(--secondary-color);
+      color: #ffffff;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 80px;
+      border-top: 5px solid var(--accent-color);
+    }
+    
+    footer p { margin: 5px 0; font-size: 0.95rem; }
+    footer strong { color: var(--bg-white); }
+
+    /* --- MEDIA QUERIES --- */
+    @media (max-width: 992px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      /* Header Mobile */
+      .header-top { padding: 10px 20px; }
+      .brand { gap: 10px; }
+      .brand-img { max-height: 40px; } /* Kecilkan logo di mobile */
+      .brand-logo-text { font-size: 1.1rem; } /* Sesuaikan teks logo */
+      .brand-tagline { font-size: 0.7rem; }
+      
+      /* Nav Mobile */
+      .menu-toggle { display: flex; }
+      
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: var(--bg-white);
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        transition: 0.4s ease;
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-top: none;
+      }
+      
+      nav.active {
+        right: 0;
+      }
+
+      .nav-container {
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+      }
+      
+      .nav-list {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        gap: 20px;
+        padding: 20px;
+      }
+      
+      .nav-link {
+        font-size: 1.2rem;
+        color: var(--text-dark);
+      }
+      
+      .nav-link::after { display: none; }
+      
+      /* Hero Mobile */
+      .hero { padding: 60px 20px; min-height: 60vh; }
+      .hero h2 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      
+      /* Layout Mobile */
+      .catalog-card { padding: 25px; }
+      section { padding: 50px 20px; }
+      
+      .contact-info-col { padding: 30px; order: 2; }
+      .contact-map-col { min-height: 300px; order: 1; }
+
+      .button-group {
+          flex-direction: column;
+      }
+      .btn { width: 100%; }
+      .buy-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="brand" onclick="window.scrollTo(0,0)">
+        <!-- Perbaikan: URL diganti menjadi SRC -->
+        <img src="https://files.catbox.moe/6agle1.png" alt="Logo PT Agape Olivia Sukses" class="brand-img">
+        <div class="brand-text">
+          <div class="brand-logo-text">
+            <span class="txt-black">PT. AGAPE OLIVIA</span> <span class="txt-red">SUKSES</span>
+          </div>
+          <div class="brand-tagline">Spesialis Heater Element & Sistem Pemanas Industri</div>
+        </div>
+      </div>
+      
+      <!-- Tombol Hamburger untuk Mobile -->
+      <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+
+     <nav id="navbar">
+      <div class="nav-container">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#about" class="nav-link">Tentang Kami</a></li>
+          <li><a href="#menu" class="nav-link">Daftar Produk</a></li>
+          <li><a href="#services" class="nav-link">Produk Unggulan</a></li>
+          <!--<li><a href="#daftar" class="nav-link">Client</a></li>-->
+          <li><a href="#contact" class="nav-link">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+     <section id="about">
+    <section class="hero">
+      <h2>Solusi Pemanas Industri Terpercaya</h2>
+      <p>Kami menyediakan kualitas heater element terbaik untuk mendukung efisiensi dan kehandalan produksi manufaktur Anda.</p>
+      <div class="hero-btn-wrapper">
+        <a href="#contact" class="btn">Hubungi Kami</a>
+      </div>
+    </section>
+
+    <!-- About & Catalog Section (Diperbaiki Strukturnya) -->
+    <section id="about">
+      <div class="section-header reveal">
+        <h2>Tentang Kami</h2>
+        <div class="separator-line"></div>
+        <p style="margin-top: 15px;">
+          <strong>PT. Agape Olivia Sukses</strong> adalah perusahaan yang bergerak di bidang penyediaan
+          heater element (alat pemanas industri) untuk berbagai kebutuhan manufaktur.
+        </p>
+      </div>
+
+      <!-- Grid Katalog Dipindahkan ke dalam section agar rapi -->
+      <section id="menu"></section>
+      <div class="section-header reveal">
+        <h2>Daftar Produk</h2>
+        <div class="separator-line"></div>
+      </div>
+      <div class="about-grid">
+        <!-- Kolom Spare Part -->
+        <div class="catalog-card reveal">
+          <h3>
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            Katalog Spare Part
+          </h3>
+          <ul class="catalog-list">
+            <li>Immersion Heater</li>
+            <li>Silicon Nitride</li>
+            <li>Infrared Black Body</li>
+            <li>Bobin Heater</li>
+            <li>Cartridge Heater</li>
+            <li>Tubular Heater</li>
+            <li>Silica Quartz Heater</li>
+            <li>Thermocouple Control</li>
+            <li>Band Heater</li>
+            <li>Cooling Heatsink</li>
+            <li>Heatsink Heater</li>
+            <li>Ceramic Heater</li>
+            <li>Cast In Heater</li>
+            <li>Coil Heater</li>
+            <li>Flat/Strip Heater</li>
+          </ul>
+        </div>
+
+        <!-- Kolom Mesin -->
+        <div class="catalog-card reveal">
+          <h3>
+             <i class="fa-solid fa-industry"></i>
+            Katalog Mesin Industri
+          </h3>
+          <ul class="catalog-list">
+            <li>Oven Circulation</li>
+            <li>Oven Furnace</li>
+            <li>Electric Duct Heater</li>
+            <li>Load Bank</li>
+            <li>Incinerator</li>
+            <li>Hot Room Installation</li>
+            <li>Oven Conveyor</li>
+            <li>Hot Tank</li>
+            <li>Heat Exchangers</li>
+            <li>Heat Boiler</li>
+            <li>Custom Order (Spesifikasi Khusus)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services / Products Showcase -->
+    <div class="bg-gray">
+      <section id="services">
+        <div class="section-header reveal">
+          <h2>Produk Unggulan</h2>
+          <div class="separator-line"></div>
+        </div>
+
+        <div class="product-grid">
+          <!-- Card 1 -->
+          <div class="product-card reveal">
+            <div class="card-img-wrapper">
+              <img src="https://files.catbox.moe/kufa54.jpg" alt="Band Heater" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3>Band Heater</h3>
+              <p>Pemanas berbentuk cincin yang efisien digunakan pada mesin injection molding dan extruder plastik untuk memanaskan barel.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="product-card reveal">
+            <div class="card-img-wrapper">
+              <img src="https://files.catbox.moe/8aq9a7.jpg" alt="Cartridge Heater" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3>Cartridge Heater</h3>
+              <p>Elemen pemanas silinder berkapasitas tinggi, sangat cocok untuk pemanas cetakan (mold) dan plat industri.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="product-card reveal">
+            <div class="card-img-wrapper">
+              <img src="https://files.catbox.moe/zyla7r.jpg" alt="Tubular Heater" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3>Tubular Heater</h3>
+              <p>Heater fleksibel berbentuk tabung yang umum digunakan untuk oven industri, pemanas air, dan sistem pemanas udara.</p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="product-card reveal">
+            <div class="card-img-wrapper">
+              <img src="https://files.catbox.moe/5rfcpb.png" alt="Immersion Heater" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3>Immersion Heater</h3>
+              <p>Solusi tepat untuk memanaskan cairan langsung di dalam tangki atau bak proses industri secara efisien.</p>
+            </div>
+          </div>
+          
+           <!-- Card 5 -->
+           <div class="product-card reveal">
+            <div class="card-img-wrapper">
+              <img src="https://files.catbox.moe/lb5mi4.jpg" alt="Cast In Heater" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3>Cast In Heater</h3>
+              <p>Pemanas yang dicast dalam satu kesatuan logam (aluminium/bronze) untuk distribusi panas yang sangat merata dan tahan lama pada plat bagian.</p>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="product-card reveal">
+            <div class="card-img-wrapper">
+              <img src="https://files.catbox.moe/7a4flz.jpg" alt="Bobin Heater" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3>Bobin Heater</h3>
+              <p>Elemen pemanas spiral kualitas tinggi yang umum digunakan pada pemanas air boiler, tangki penampung, dan sistem pemanas udara sirkulasi.</p>
+            </div>
+          </div>
+          
+           <!-- Card 7 -->
+           <div class="product-card reveal">
+            <div class="card-img-wrapper">
+              <img src="https://files.catbox.moe/1mazhv.jpg" alt="Ceramic Infra Red Heater" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3>Ceramic Infra Red Heater</h3>
+              <p>Pemanas inframerah berbasis keramik yang efisien untuk proses pengeringan (drying), kuring, dan pemanasan tanpa kontak langsung.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+    
+ <!--<section id='daftar' class="reveal">
+       <div class="section-header">
+        <div class="">
+        <h2>Client Kami</h2>
+        <div class="separator-line"></div>
+        <h1>nama:-</h1>
+        <h1>Nama Perusahaan:-</h1>
+          <H1>Produk Yang di Pesan</H1>
+        <h1>Tanggal Pembelian:-</h1>
+        </div>
+      </div>
+    </section>-->
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+      <div class="section-header">
+        <h2>Hubungi Kami</h2>
+        <div class="separator-line"></div>
+      </div>
+
+      <div class="contact-wrapper">
+        <div class="contact-info-col">
+          <div class="contact-item">
+            <div class="icon-box">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="contact-details">
+              <h4>Email</h4>
+              <p><a href="mailto:agape.oliviasukses@gmail.com">agape.oliviasukses@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="icon-box">
+               <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="contact-details">
+              <h4>Telepon / WhatsApp</h4>
+              <p>
+                <a href="tel:+2182582836">+21 8258 2836</a><br>
+                <a href="tel:+62811186676">+62 811-1866-76</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="icon-box">
+               <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="contact-details">
+              <h4>Alamat Kantor</h4>
+              <p>Perum. Mayang Pratama Blok E10 No.23, Kel. Mustikasari, Kec. Mustika Jaya, Kota Bks, Jawa Barat 17157</p>
+            </div>
+          </div>
+
+          <div class="button-group">
+            <a class="btn btn-secondary" href="mailto:agape.oliviasukses@gmail.com">
+              <i class="fa-solid fa-paper-plane" style="margin-right:8px"></i>
+              Kirim Email
+            </a>
+            
+            <button class="buy-btn" onclick="kirimWhatsApp()">
+              <i class="fa-brands fa-whatsapp"></i>
+              Kirim WhatsApp
+            </button>
+          </div>
+        </div>
+        
+        <div class="contact-map-col">
+          <div class="map-container">
+            <iframe 
+              src="https://maps.google.com/maps?q=Perumahan%20Mayang%20Pratama%20Blok%20E10%20No.23,%20Mustikasari,%20Kec.%20Mustika%20Jaya,%20Kota%20Bekasi,%20Jawa%20Barat&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+              allowfullscreen="" 
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Lokasi PT Agape Olivia Sukses">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 <strong>PT Agape Olivia Sukses</strong>. All rights reserved.</p>
+    <p>Spesialis Heater Element & Sistem Pemanas Industri</p>
+  </footer>
+
+  <!-- Script Interaktif -->
+  <script>
+    // --- 1. Logic Mobile Menu ---
+    const menuToggle = document.getElementById('mobile-menu');
+    const nav = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      
+      // Animasi ikon hamburger menjadi X
+      const bars = document.querySelectorAll('.bar');
+      if (nav.classList.contains('active')) {
+        bars[0].style.transform = 'rotate(-45deg) translate(-5px, 6px)';
+        bars[1].style.opacity = '0';
+        bars[2].style.transform = 'rotate(45deg) translate(-5px, -6px)';
+      } else {
+        bars[0].style.transform = 'none';
+        bars[1].style.opacity = '1';
+        bars[2].style.transform = 'none';
+      }
+    });
+
+    // Tutup menu saat link diklik
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('active');
+        const bars = document.querySelectorAll('.bar');
+        bars[0].style.transform = 'none';
+        bars[1].style.opacity = '1';
+        bars[2].style.transform = 'none';
+      });
+    });
+
+    // --- 2. Logic WhatsApp ---
+    function kirimWhatsApp() {
+      const nomorWA = "62811186676"; // Nomor utama
+      const pesan = "Halo PT Agape Olivia Sukses, saya ingin bertanya mengenai produk heater industri Anda.";
+      
+      const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank');
+    }
+
+    // --- 3. Scroll Reveal Animation ---
+    // Menggunakan IntersectionObserver untuk performa yang lebih baik
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        threshold: 0.15 // Elemen muncul saat 15% terlihat di layar
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target); // Hanya animasi sekali
+          }
+        });
+      }, observerOptions);
+
+      const revealElements = document.querySelectorAll('.reveal');
+      revealElements.forEach(el => observer.observe(el));
+    });
+  </script>
+
+</body>
+</html>
